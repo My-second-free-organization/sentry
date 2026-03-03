@@ -4,8 +4,7 @@ import type {TagCollection} from 'sentry/types/group';
 import useOrganization from 'sentry/utils/useOrganization';
 import {TraceItemSearchQueryBuilder} from 'sentry/views/explore/components/traceItemSearchQueryBuilder';
 import {HIDDEN_PREPROD_ATTRIBUTES} from 'sentry/views/explore/constants';
-import {useTraceItemAttributes} from 'sentry/views/explore/contexts/traceItemAttributeContext';
-import {TraceItemDataset} from 'sentry/views/explore/types';
+import {usePreprodItemAttributes} from 'sentry/views/explore/contexts/traceItemAttributeContext';
 
 interface PreprodSearchBarProps {
   initialQuery: string;
@@ -70,8 +69,7 @@ export function PreprodSearchBar({
 }: PreprodSearchBarProps) {
   const organization = useOrganization();
 
-  const traceItemAttributeConfig = {
-    traceItemType: TraceItemDataset.PREPROD,
+  const preprodAttributeOptions = {
     enabled: organization.features.includes('preprod-app-size-dashboard'),
   };
 
@@ -80,11 +78,11 @@ export function PreprodSearchBar({
   const hiddenKeys = allowedKeys ? undefined : HIDDEN_PREPROD_ATTRIBUTES;
 
   const {attributes: rawStringAttributes, secondaryAliases: rawStringSecondaryAliases} =
-    useTraceItemAttributes(traceItemAttributeConfig, 'string', hiddenKeys);
+    usePreprodItemAttributes(preprodAttributeOptions, 'string', hiddenKeys);
   const {attributes: rawNumberAttributes, secondaryAliases: rawNumberSecondaryAliases} =
-    useTraceItemAttributes(traceItemAttributeConfig, 'number', hiddenKeys);
+    usePreprodItemAttributes(preprodAttributeOptions, 'number', hiddenKeys);
   const {attributes: rawBooleanAttributes, secondaryAliases: rawBooleanSecondaryAliases} =
-    useTraceItemAttributes(traceItemAttributeConfig, 'boolean', hiddenKeys);
+    usePreprodItemAttributes(preprodAttributeOptions, 'boolean', hiddenKeys);
 
   const stringAttributes = useMemo(
     () =>
