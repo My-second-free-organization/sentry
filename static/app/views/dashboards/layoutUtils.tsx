@@ -9,6 +9,7 @@ import {defined} from 'sentry/utils';
 import {uniqueId} from 'sentry/utils/guid';
 import {NUM_DESKTOP_COLS} from 'sentry/views/dashboards/constants';
 
+import {clampWidgetLayout} from './clampWidgetLayout';
 import type {Widget, WidgetLayout} from './types';
 import {DisplayType} from './types';
 
@@ -66,7 +67,7 @@ export function getDashboardLayout(widgets: Widget[]): Layout[] {
   return widgets
     .filter((widget): widget is WidgetWithDefinedLayout => defined(widget.layout))
     .map(({layout, ...widget}) => ({
-      ...layout,
+      ...clampWidgetLayout(layout),
       i: constructGridItemKey(widget),
     }));
 }
@@ -161,7 +162,7 @@ export function assignDefaultLayout<T extends Pick<Widget, 'displayType' | 'layo
   let columnDepths = [...initialColumnDepths];
   const newWidgets = widgets.map(widget => {
     if (defined(widget.layout)) {
-      return widget;
+      return {...widget, layout: clampWidgetLayout(widget.layout)};
     }
     const height = getDefaultWidgetHeight(widget.displayType);
     const [nextPosition, nextColumnDepths] = getNextAvailablePosition(
