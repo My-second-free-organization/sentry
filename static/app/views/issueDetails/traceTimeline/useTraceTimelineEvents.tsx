@@ -83,9 +83,9 @@ export function useTraceTimelineEvents({event}: UseTraceTimelineEventsOptions): 
             'event.type', // This is useful for typing TimelineEvent
           ],
           per_page: 100,
-          query: HIDDEN_OCCURRENCE_TYPE_IDS.length
-            ? `trace:${traceId} !occurrence_type_id:[${HIDDEN_OCCURRENCE_TYPE_IDS.join(',')}]`
-            : `trace:${traceId}`,
+          // Filter out hidden occurrence types. If HIDDEN_OCCURRENCE_TYPE_IDS becomes empty,
+          // this can be simplified to just `trace:${traceId}`.
+          query: `trace:${traceId} !occurrence_type_id:[${HIDDEN_OCCURRENCE_TYPE_IDS.join(',')}]`,
           referrer: 'api.issues.issue_events',
           sort: '-timestamp',
           start,
